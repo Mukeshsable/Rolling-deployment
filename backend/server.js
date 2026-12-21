@@ -42,6 +42,13 @@ app.get("/ready", async (req, res) => {
     }
 });
 
+// Version Endpoint - Version 2.0
+app.get("/version", (req, res) => {
+    res.json({
+        version: "2.0"
+    });
+});
+
 // Home
 app.get("/", (req, res) => {
     res.status(200).send("Student Management Backend is Running!");
