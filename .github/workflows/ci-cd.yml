@@ -1,3 +1,4 @@
+
 name: Rolling Deployment
 
 on:
@@ -13,13 +14,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-
   build:
     name: Test and Build
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout Code
         uses: actions/checkout@v4
 
@@ -54,13 +53,11 @@ jobs:
   deploy:
     name: Rolling Deployment
     needs: build
-
     runs-on: [self-hosted, linux, x64, ec2-deploy]
-
     environment: production
 
     steps:
-
       - name: Deploy Application
         run: |
-         sudo bash /usr/local/sbin/rolling-deploy.sh "${{ github.sha }}"
+          sudo bash /usr/local/sbin/rolling-deploy.sh "${{ github.sha }}"
+
