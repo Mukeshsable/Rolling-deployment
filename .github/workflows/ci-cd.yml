@@ -1,0 +1,69 @@
+name: Rolling Deployment CI/CD
+
+on:
+  push:
+    branches:
+      - main
+      - feature/rolling-deployment-cicd
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Backend Testing
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install Dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Run Tests
+        working-directory: backend
+        run: npm test
+
+  build-and-push:
+    name: Build and Push Docker Image
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and Push Image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: true
+          tags: |
+            mukeshsable2003/student-backend:${{ github.sha }}
+            mukeshsable2003/student-backend:latest
+
+  rolling-deployment:
+    name: EC2 Rolling Deployment
+    needs: build-and-push
+    runs-on: self-hosted
+    steps:
+      - name: Deploy on EC2
+        run: |
+          sudo /usr/local/sbin/rolling-deploy.sh "${{ github.sha }}"
+          
