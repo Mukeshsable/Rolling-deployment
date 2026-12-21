@@ -63,5 +63,4 @@ jobs:
 
       - name: Deploy Application
         run: |
-          sudo /usr/local/sbin/rolling-deploy.sh "${{ github.sha }}"
-          
+         sudo bash /usr/local/sbin/rolling-deploy.sh "${{ github.sha }}"
