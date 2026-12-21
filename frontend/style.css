@@ -1,0 +1,53 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+}
+
+.container {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px;
+}
+
+button {
+    padding: 12px 18px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#student-list {
+    list-style: none;
+    padding: 0;
+}
+
+#student-list li {
+    padding: 12px;
+    margin: 8px 0;
+    background: #eeeeee;
+}
+
+#message {
+    color: green;
+}
